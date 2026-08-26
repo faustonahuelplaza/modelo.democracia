@@ -59,7 +59,6 @@
         .timeline-container { background: white; border-radius: 15px; padding: 30px; margin-bottom: 30px; border: 2px solid #e2e8f0; }
         .timeline { padding: 0 30px; position: relative; height: 80px; display: flex; align-items: center; }
         
-        /* Contenedor centralizado para arreglar el desfase visual */
         .timeline-line {
             position: relative; width: 100%; height: 6px;
             background: linear-gradient(to right, #e53e3e, #f6ad55, #48bb78, #4299e1);
@@ -136,9 +135,10 @@
                 <input type="range" id="mu" class="slider" min="0" max="1" step="0.01" value="0.45">
                 <span class="value-display" id="mu-value">0.45</span>
             </div>
+            <!-- SE MODIFICÓ EL MÁXIMO DE ESTE SLIDER A 1 -->
             <div class="slider-container hidden" id="kappa-container">
                 <label class="slider-label" style="color: #d53f8c;">Costo Represión (κ):</label>
-                <input type="range" id="kappa" class="slider kappa-slider" min="0" max="0.5" step="0.01" value="0.10">
+                <input type="range" id="kappa" class="slider kappa-slider" min="0" max="1" step="0.01" value="0.10">
                 <span class="value-display kappa-display" id="kappa-value">0.10</span>
             </div>
         </div>
@@ -202,7 +202,7 @@
         const valBoxMuDouble = document.getElementById('val-box-mu-double');
         const valBoxKappa = document.getElementById('val-box-kappa');
 
-        const delta = 0.2; // Fracción de élite
+        const delta = 0.2; 
 
         function getActiveModel() {
             return parseInt(document.querySelector('input[name="modelType"]:checked').value);
@@ -237,7 +237,6 @@
         }
 
         function determineRegimeLogic(modelType, theta, mu, muDoubleStar, muStar, kappa, kappaStar) {
-            // Caso Base: Oligarquía sin amenaza
             if (theta <= mu) {
                 return {
                     title: "Status Quo (Oligarquía)", color: "#4299e1",
@@ -245,8 +244,6 @@
                     cons: ["La élite mantiene el poder.", "No hay redistribución (Impuestos = 0)."]
                 };
             }
-
-            // Amenaza de revolución activa (theta > mu):
             
             if (modelType === 1) {
                 if (mu >= muStar) {
@@ -295,7 +292,6 @@
                     };
                 }
                 
-                // Opción de represión
                 if (kappa <= kappaStar) {
                     return {
                         title: "Dictadura Represiva", color: "#805ad5",
@@ -303,7 +299,6 @@
                         cons: ["Uso de fuerza militar/policial contra la masa.", "Se aplasta la amenaza revolucionaria.", "Se mantiene la dictadura y la desigualdad."]
                     };
                 } else {
-                    // Si reprimir es muy caro
                     if (mu >= muDoubleStar) {
                         return {
                             title: "Democratización", color: "#38a169",
@@ -333,18 +328,16 @@
             document.getElementById('mu-value').textContent = mu.toFixed(2);
             document.getElementById('kappa-value').textContent = kappa.toFixed(2);
 
-            // Ajuste matemático: Escalamiento del peso redistributivo para visibilidad de los escenarios
             const transferNet = (theta - delta) * 0.75; 
             
             const muDoubleStar = Math.max(0, theta - transferNet);
             const muStar = Math.max(0, theta - (p * transferNet));
-            const kappaStar = transferNet * 0.4; // Umbral de costo de represión tolerado
+            const kappaStar = transferNet * 0.4; 
 
             document.getElementById('mu-star-value').textContent = muStar.toFixed(3);
             document.getElementById('mu-double-star-value').textContent = muDoubleStar.toFixed(3);
             document.getElementById('kappa-star-value').textContent = kappaStar.toFixed(3);
 
-            // Posicionamiento perfecto dentro del div padre, de 0% a 100%
             muDoubleStarPoint.style.left = `${muDoubleStar * 100}%`;
             muStarPoint.style.left = `${muStar * 100}%`;
             currentMuPoint.style.left = `${mu * 100}%`;
