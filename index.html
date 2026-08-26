@@ -94,12 +94,15 @@
         .legend { display: flex; justify-content: center; gap: 30px; margin-top: 10px; flex-wrap: wrap; }
         .legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.9em; color: #4a5568;}
         .legend-dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid; }
+        /* Clases agregadas para la leyenda */
+        .legend-dot.mu-star { border-color: #e53e3e; background: #fed7d7; }
+        .legend-dot.mu-double-star { border-color: #38a169; background: #c6f6d5; }
 
         .values-panel { background: white; border-radius: 15px; padding: 20px; margin-top: 20px; border: 2px solid #e2e8f0; }
         .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
         .value-item { background: #f7fafc; padding: 15px; border-radius: 10px; text-align: center; border: 1px solid #e2e8f0; }
         .value-item.hidden { display: none; }
-        .value-label { font-size: 0.85em; color: #718096; margin-bottom: 5px; }
+        .value-label { font-size: 0.85em; color: #718096; margin-bottom: 5px; font-weight: 600; }
         .value-number { font-size: 1.3em; font-weight: 700; color: #2d3748; }
     </style>
 </head>
@@ -135,7 +138,6 @@
                 <input type="range" id="mu" class="slider" min="0" max="1" step="0.01" value="0.45">
                 <span class="value-display" id="mu-value">0.45</span>
             </div>
-            <!-- SE MODIFICÓ EL MÁXIMO DE ESTE SLIDER A 1 -->
             <div class="slider-container hidden" id="kappa-container">
                 <label class="slider-label" style="color: #d53f8c;">Costo Represión (κ):</label>
                 <input type="range" id="kappa" class="slider kappa-slider" min="0" max="1" step="0.01" value="0.10">
@@ -173,14 +175,17 @@
             <div class="values-grid">
                 <div class="value-item">
                     <div class="value-label">Límite Promesas (μ*)</div>
-                    <div class="value-number" id="mu-star-value">0.00</div>
+                    <!-- Aplicado el color rojo aquí -->
+                    <div class="value-number" id="mu-star-value" style="color: #e53e3e;">0.00</div>
                 </div>
                 <div class="value-item" id="val-box-mu-double">
                     <div class="value-label">Límite Democracia (μ**)</div>
-                    <div class="value-number" id="mu-double-star-value">0.00</div>
+                    <!-- Aplicado el color verde aquí -->
+                    <div class="value-number" id="mu-double-star-value" style="color: #38a169;">0.00</div>
                 </div>
                 <div class="value-item hidden" id="val-box-kappa">
                     <div class="value-label">Límite Represión (κ*)</div>
+                    <!-- El kappa ya tenía su color magenta -->
                     <div class="value-number" id="kappa-star-value" style="color: #d53f8c;">0.00</div>
                 </div>
             </div>
