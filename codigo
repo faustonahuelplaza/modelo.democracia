@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de Democratización Ampliado</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        h1 { text-align: center; color: #2d3748; margin-bottom: 10px; font-size: 2.2em; font-weight: 700; }
+        .subtitle { text-align: center; color: #718096; margin-bottom: 30px; font-size: 1.1em; }
+        
+        /* Selector de Modelo */
+        .model-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .radio-label {
+            background: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .radio-label:hover { border-color: #667eea; transform: translateY(-2px); }
+        .radio-label.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+        }
+        .radio-label input { display: none; }
+
+        .control-panel {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid #e2e8f0;
+        }
+        .slider-container { display: flex; align-items: center; gap: 20px; margin-bottom: 15px; }
+        .slider-container.hidden { display: none; }
+        .slider-label { font-weight: 600; color: #2d3748; min-width: 170px; }
+        .slider { flex: 1; height: 8px; border-radius: 5px; background: #cbd5e0; outline: none; transition: opacity 0.2s; }
+        .slider::-webkit-slider-thumb {
+            appearance: none; width: 20px; height: 20px; border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            cursor: pointer; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.2s;
+        }
+        .slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+        .kappa-slider::-webkit-slider-thumb { background: linear-gradient(135deg, #805ad5, #d53f8c); }
+        
+        .value-display { font-weight: 600; color: #667eea; min-width: 80px; text-align: right; font-size: 1.1em; }
+        .kappa-display { color: #d53f8c; }
+
+        .timeline-container { background: white; border-radius: 15px; padding: 30px; margin-bottom: 30px; border: 2px solid #e2e8f0; }
+        .timeline { position: relative; height: 80px; margin: 20px 0; }
+        .timeline-line {
+            position: absolute; top: 50%; left: 50px; right: 50px; height: 6px;
+            background: linear-gradient(to right, #e53e3e, #f6ad55, #48bb78, #4299e1);
+            border-radius: 3px; transform: translateY(-50%);
+        }
+        .critical-point {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 16px; height: 16px; border-radius: 50%; background: white; border: 3px solid; transition: all 0.3s ease;
+        }
+        .critical-point.mu-star { border-color: #e53e3e; background: #fed7d7; }
+        .critical-point.mu-double-star { border-color: #38a169; background: #c6f6d5; }
+        .critical-point.hidden { display: none; }
+        
+        .current-mu {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 20px; height: 20px; background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); z-index: 10;
+        }
+        
+        .regime-display {
+            background: linear-gradient(135deg, #f7fafc, #edf2f7);
+            border-radius: 15px; padding: 25px; text-align: center; border: 2px solid #e2e8f0; transition: all 0.3s;
+        }
+        .regime-title { font-size: 1.8em; font-weight: 700; margin-bottom: 15px; }
+        .regime-description { font-size: 1.1em; line-height: 1.6; color: #4a5568; margin-bottom: 20px; }
+        .regime-consequences { background: white; border-radius: 10px; padding: 20px; border-left: 5px solid #667eea; text-align: left;}
+        .consequences-title { font-weight: 600; color: #2d3748; margin-bottom: 10px; }
+        .consequences-list li { padding: 5px 0; color: #4a5568; list-style-type: none; }
+        .consequences-list li:before { content: "→"; font-weight: bold; margin-right: 10px; }
+
+        .legend { display: flex; justify-content: center; gap: 30px; margin-top: 10px; flex-wrap: wrap; }
+        .legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.9em; color: #4a5568;}
+        .legend-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid; }
+
+        .values-panel { background: white; border-radius: 15px; padding: 20px; margin-top: 20px; border: 2px solid #e2e8f0; }
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
+        .value-item { background: #f7fafc; padding: 15px; border-radius: 10px; text-align: center; border: 1px solid #e2e8f0; }
+        .value-item.hidden { display: none; }
+        .value-label { font-size: 0.85em; color: #718096; margin-bottom: 5px; }
+        .value-number { font-size: 1.3em; font-weight: 700; color: #2d3748; }
+
+        @media (max-width: 768px) {
+            .slider-container { flex-direction: column; align-items: stretch; gap: 5px; }
+            .value-display { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador: Acemoglu y Robinson</h1>
+        <p class="subtitle">Evolución institucional ante la amenaza de revolución</p>
+
+        <div class="model-selector">
+            <label class="radio-label">
+                <input type="radio" name="modelType" value="1" onchange="changeModel()"> 1. Solo Revolución
+            </label>
+            <label class="radio-label active">
+                <input type="radio" name="modelType" value="2" checked onchange="changeModel()"> 2. Con Democracia
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="modelType" value="3" onchange="changeModel()"> 3. Con Represión
+            </label>
+        </div>
+
+        <div class="control-panel">
+            <div class="slider-container">
+                <label class="slider-label">Desigualdad (θ):</label>
+                <input type="range" id="theta" class="slider" min="0.1" max="0.9" step="0.01" value="0.6">
+                <span class="value-display" id="theta-value">0.60</span>
+            </div>
+            <div class="slider-container">
+                <label class="slider-label">Prob. Cumplimiento (p):</label>
+                <input type="range" id="p" class="slider" min="0.1" max="0.9" step="0.01" value="0.5">
+                <span class="value-display" id="p-value">0.50</span>
+            </div>
+            <div class="slider-container">
+                <label class="slider-label">Costo Revolución (μ):</label>
+                <input type="range" id="mu" class="slider" min="0" max="1" step="0.01" value="0.4">
+                <span class="value-display" id="mu-value">0.40</span>
+            </div>
+            <!-- Slider exclusivo para el Escenario 3 -->
+            <div class="slider-container hidden" id="kappa-container">
+                <label class="slider-label" style="color: #d53f8c;">Costo Represión (κ):</label>
+                <input type="range" id="kappa" class="slider kappa-slider" min="0" max="0.5" step="0.01" value="0.15">
+                <span class="value-display kappa-display" id="kappa-value">0.15</span>
+            </div>
+        </div>
+
+        <div class="timeline-container">
+            <h3 style="text-align: center; margin-bottom: 5px; color: #2d3748; font-size: 1.1em;">Posición actual del Costo de Revolución (μ)</h3>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                <div class="critical-point mu-double-star" id="mu-double-star-point"></div>
+                <div class="critical-point mu-star" id="mu-star-point"></div>
+                <div class="current-mu" id="current-mu-point"></div>
+            </div>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-dot" style="background:#667eea"></div>μ Actual</div>
+                <div class="legend-item" id="legend-mu-star"><div class="legend-dot mu-star"></div>μ* (Límite Promesas)</div>
+                <div class="legend-item" id="legend-mu-double-star"><div class="legend-dot mu-double-star"></div>μ** (Límite Democracia)</div>
+            </div>
+        </div>
+
+        <div class="regime-display" id="regime-box">
+            <div class="regime-title" id="regime-title">Calculando...</div>
+            <div class="regime-description" id="regime-description"></div>
+            <div class="regime-consequences">
+                <div class="consequences-title">Consecuencias:</div>
+                <ul class="consequences-list" id="consequences-list"></ul>
+            </div>
+        </div>
+
+        <div class="values-panel">
+            <h3 style="text-align: center; margin-bottom: 15px; color: #2d3748; font-size: 1.1em;">Variables Internas (Matemática del Modelo)</h3>
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-label">Umbral Promesas (μ*)</div>
+                    <div class="value-number" id="mu-star-value">0.00</div>
+                </div>
+                <div class="value-item" id="val-box-mu-double">
+                    <div class="value-label">Umbral Democracia (μ**)</div>
+                    <div class="value-number" id="mu-double-star-value">0.00</div>
+                </div>
+                <div class="value-item hidden" id="val-box-kappa">
+                    <div class="value-label">Límite Represión (κ*)</div>
+                    <div class="value-number" id="kappa-star-value" style="color: #d53f8c;">0.00</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const thetaSlider = document.getElementById('theta');
+        const pSlider = document.getElementById('p');
+        const muSlider = document.getElementById('mu');
+        const kappaSlider = document.getElementById('kappa');
+        
+        const muDoubleStarPoint = document.getElementById('mu-double-star-point');
+        const muStarPoint = document.getElementById('mu-star-point');
+        const currentMuPoint = document.getElementById('current-mu-point');
+        
+        const kappaContainer = document.getElementById('kappa-container');
+        const legendMuDouble = document.getElementById('legend-mu-double-star');
+        const valBoxMuDouble = document.getElementById('val-box-mu-double');
+        const valBoxKappa = document.getElementById('val-box-kappa');
+
+        const delta = 0.2; // Fracción de la población que es "élite"
+
+        function getActiveModel() {
+            return parseInt(document.querySelector('input[name="modelType"]:checked').value);
+        }
+
+        function changeModel() {
+            const modelType = getActiveModel();
+            
+            // UI Updates para los botones
+            document.querySelectorAll('.radio-label').forEach(lbl => lbl.classList.remove('active'));
+            document.querySelector(`input[value="${modelType}"]`).parentElement.classList.add('active');
+
+            // Mostrar/Ocultar elementos según el modelo
+            if (modelType === 1) {
+                kappaContainer.classList.add('hidden');
+                muDoubleStarPoint.classList.add('hidden');
+                legendMuDouble.classList.add('hidden');
+                valBoxMuDouble.classList.add('hidden');
+                valBoxKappa.classList.add('hidden');
+            } else if (modelType === 2) {
+                kappaContainer.classList.add('hidden');
+                muDoubleStarPoint.classList.remove('hidden');
+                legendMuDouble.classList.remove('hidden');
+                valBoxMuDouble.classList.remove('hidden');
+                valBoxKappa.classList.add('hidden');
+            } else if (modelType === 3) {
+                kappaContainer.classList.remove('hidden');
+                muDoubleStarPoint.classList.remove('hidden');
+                legendMuDouble.classList.remove('hidden');
+                valBoxMuDouble.classList.remove('hidden');
+                valBoxKappa.classList.remove('hidden');
+            }
+            updateVisualization();
+        }
+
+        function determineRegimeLogic(modelType, theta, mu, muDoubleStar, muStar, kappa, kappaStar) {
+            // Escenario Base: No hay amenaza de revolución
+            if (theta <= mu) {
+                return {
+                    title: "Status Quo (Oligarquía)",
+                    color: "#4299e1", // Azul
+                    desc: "La desigualdad es baja o la revolución es muy costosa. La masa no se rebela.",
+                    cons: ["La élite mantiene el poder político y económico.", "No hay redistribución (Impuestos = 0)."]
+                };
+            }
+
+            // Si hay amenaza de revolución (theta > mu):
+            
+            if (modelType === 1) {
+                // MODELO 1: Solo Promesas o Revolución
+                if (mu >= muStar) {
+                    return {
+                        title: "Concesiones y Promesas",
+                        color: "#f6ad55", // Naranja
+                        desc: "Las promesas de la élite de dar algo de riqueza son suficientes y creíbles para evitar la rebelión.",
+                        cons: ["La élite mantiene el poder dictatorial.", "Se hace una mínima redistribución temporal."]
+                    };
+                } else {
+                    return {
+                        title: "Revolución Inevitable",
+                        color: "#e53e3e", // Rojo
+                        desc: "Las promesas no son creíbles y el costo de rebelión es bajo. Las masas atacan.",
+                        cons: ["La élite es expropiada violentamente.", "Se destruye parte de la riqueza del país.", "Colapso del sistema."]
+                    };
+                }
+            } 
+            
+            else if (modelType === 2) {
+                // MODELO 2: Se habilita la Democracia
+                if (mu >= muStar) {
+                    return {
+                        title: "Concesiones y Promesas", color: "#f6ad55",
+                        desc: "Prometer dinero hoy basta. No necesitan ceder la democracia.",
+                        cons: ["La élite retiene el poder político absoluto.", "Riesgo futuro si la masa se desmoviliza."]
+                    };
+                } else if (mu >= muDoubleStar) {
+                    return {
+                        title: "Democratización", color: "#38a169", // Verde
+                        desc: "Las promesas ya no sirven. La élite DEBE entregar el derecho al voto para asegurar redistribución permanente y salvar sus vidas.",
+                        cons: ["Transición a régimen democrático.", "El 'votante mediano' fija altos impuestos.", "Resolución pacífica del conflicto."]
+                    };
+                } else {
+                    return {
+                        title: "Revolución Inevitable", color: "#e53e3e",
+                        desc: "La revolución es tan 'barata' que ni siquiera la democracia conforma a la masa.",
+                        cons: ["Falla institucional absoluta.", "Expropiación total."]
+                    };
+                }
+            } 
+            
+            else if (modelType === 3) {
+                // MODELO 3: Se habilita la Represión (El Ejército/Policía)
+                if (mu >= muStar) {
+                    return {
+                        title: "Concesiones y Promesas", color: "#f6ad55",
+                        desc: "Hacer promesas es más barato que reprimir o democratizar.",
+                        cons: ["Se mantiene la oligarquía pacíficamente."]
+                    };
+                }
+                
+                // Si llegamos aquí, las promesas no alcanzan. La élite debe elegir: ¿Democratizar, Sufrir Revolución o Reprimir?
+                // Si reprimir (kappa) es más barato que ceder sus riquezas en democracia (kappaStar), reprimen.
+                if (kappa <= kappaStar) {
+                    return {
+                        title: "Dictadura Represiva", color: "#805ad5", // Violeta
+                        desc: "La élite saca el ejército a la calle. El costo de la violencia (κ) es menor que lo que perderían pagando impuestos en una democracia.",
+                        cons: ["Uso de la fuerza del Estado contra la población.", "Destrucción de capital por violencia.", "Se mantiene alta desigualdad y dictadura."]
+                    };
+                } else {
+                    // Reprimir es muy caro (ej: ejército débil o economía frágil)
+                    if (mu >= muDoubleStar) {
+                        return {
+                            title: "Democratización", color: "#38a169",
+                            desc: "La represión es demasiado costosa económicamente. La única salida viable es democratizar.",
+                            cons: ["Cesión del poder al pueblo.", "Redistribución institucionalizada."]
+                        };
+                    } else {
+                        return {
+                            title: "Revolución Inevitable", color: "#e53e3e",
+                            desc: "Ni la democracia es suficiente, ni la represión es viable. El Estado colapsa.",
+                            cons: ["Revolución triunfante.", "Pérdida total para la élite."]
+                        };
+                    }
+                }
+            }
+        }
+
+        function updateVisualization() {
+            const modelType = getActiveModel();
+            const theta = parseFloat(thetaSlider.value);
+            const p = parseFloat(pSlider.value);
+            const mu = parseFloat(muSlider.value);
+            const kappa = parseFloat(kappaSlider.value);
+
+            // Textos UI
+            document.getElementById('theta-value').textContent = theta.toFixed(2);
+            document.getElementById('p-value').textContent = p.toFixed(2);
+            document.getElementById('mu-value').textContent = mu.toFixed(2);
+            document.getElementById('kappa-value').textContent = kappa.toFixed(2);
+
+            // Matemática
+            const tauP = Math.max(0, Math.min(0.8, (theta - delta) / (1 - delta + 0.5))); // Tasa impositiva preferida
+            const transferNet = tauP * (theta - delta) - (1 - delta) * (tauP * tauP / 2); // Costo redistributivo para élite
+            
+            const muDoubleStar = Math.max(0, theta - transferNet);
+            const muStar = Math.max(0, theta - p * transferNet);
+            const kappaStar = transferNet; // Costo máximo que la élite está dispuesta a pagar para evitar democratizar
+
+            // Textos Stats
+            document.getElementById('mu-star-value').textContent = muStar.toFixed(3);
+            document.getElementById('mu-double-star-value').textContent = muDoubleStar.toFixed(3);
+            document.getElementById('kappa-star-value').textContent = kappaStar.toFixed(3);
+
+            // Timeline Posiciones (50px margen a cada lado)
+            const timelineWidth = document.querySelector('.timeline-line').offsetWidth;
+            muDoubleStarPoint.style.left = `calc(50px + ${muDoubleStar * 100}%)`;
+            muStarPoint.style.left = `calc(50px + ${muStar * 100}%)`;
+            currentMuPoint.style.left = `calc(50px + ${mu * 100}%)`;
+
+            // Evaluar Régimen
+            const regime = determineRegimeLogic(modelType, theta, mu, muDoubleStar, muStar, kappa, kappaStar);
+            
+            // Pintar Resultados
+            const titleEl = document.getElementById('regime-title');
+            titleEl.textContent = regime.title;
+            titleEl.style.color = regime.color;
+            document.getElementById('regime-box').style.borderColor = regime.color;
+            document.querySelector('.consequences-list').style.color = regime.color;
+            
+            document.getElementById('regime-description').textContent = regime.desc;
+            
+            const consList = document.getElementById('consequences-list');
+            consList.innerHTML = '';
+            regime.cons.forEach(c => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span style="color:${regime.color}">→</span> ${c}`;
+                consList.appendChild(li);
+            });
+        }
+
+        // Event Listeners
+        [thetaSlider, pSlider, muSlider, kappaSlider].forEach(slider => {
+            slider.addEventListener('input', updateVisualization);
+        });
+
+        // Iniciar
+        changeModel();
+    </script>
+</body>
+</html>
