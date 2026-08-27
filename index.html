@@ -43,7 +43,7 @@
             padding: 25px; margin-bottom: 30px; border: 2px solid #e2e8f0;
         }
         .slider-container { display: flex; align-items: center; gap: 20px; margin-bottom: 15px; }
-        .slider-container.hidden { display: none; }
+        .slider-container.hidden { display: none !important; }
         .slider-label { font-weight: 600; color: #2d3748; min-width: 170px; }
         .slider { flex: 1; height: 8px; border-radius: 5px; background: #cbd5e0; outline: none; transition: opacity 0.2s; }
         .slider::-webkit-slider-thumb {
@@ -108,14 +108,35 @@
         @media (max-width: 768px) {
             .container { padding: 20px; }
             h1 { font-size: 1.8em; }
-            .radio-label { flex: 1 1 100%; max-width: 100%; } /* Apila los botones de modelos */
-            .slider-container { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 25px; }
-            .slider-label { min-width: auto; margin-bottom: 5px; }
-            .value-display { text-align: right; margin-top: -30px; } /* Mueve el número arriba del slider */
-            .timeline { padding: 0 15px; } /* Reduce los márgenes de la línea */
+            .radio-label { flex: 1 1 100%; max-width: 100%; } 
+            
+            /* Solución con Grid para que no se superpongan los elementos en celular */
+            .slider-container { 
+                display: grid; 
+                grid-template-columns: 1fr auto; 
+                gap: 10px; 
+                margin-bottom: 25px; 
+                align-items: center;
+            }
+            .slider-label { 
+                grid-column: 1 / 2; 
+                min-width: auto; 
+                margin-bottom: 0; 
+            }
+            .value-display { 
+                grid-column: 2 / 3; 
+                text-align: right; 
+                margin-top: 0; 
+            }
+            .slider { 
+                grid-column: 1 / 3; 
+                margin-top: 5px; 
+            }
+
+            .timeline { padding: 0 15px; } 
             .legend { flex-direction: column; align-items: flex-start; }
             .regime-title { font-size: 1.5em; }
-            .values-grid { grid-template-columns: 1fr; } /* Apila los valores internos */
+            .values-grid { grid-template-columns: 1fr; } 
         }
     </style>
 </head>
