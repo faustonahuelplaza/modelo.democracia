@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador Acemoglu & Robinson</title>
     <style>
-        /* ===== ESTILOS BASE ===== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -16,25 +15,14 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255,255,255,0.95);
             border-radius: 20px;
             padding: 30px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
         }
-        h1 {
-            text-align: center;
-            color: #2d3748;
-            font-size: 2.2em;
-            margin-bottom: 5px;
-        }
-        .subtitle {
-            text-align: center;
-            color: #718096;
-            margin-bottom: 25px;
-            font-size: 1.1em;
-        }
+        h1 { text-align: center; color: #2d3748; font-size: 2.2em; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #718096; margin-bottom: 25px; font-size: 1.1em; }
 
-        /* ===== BARRA DE NAVEGACIÓN ===== */
         .nav-bar {
             display: flex;
             justify-content: center;
@@ -55,33 +43,23 @@
             border: 2px solid #e2e8f0;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
-        .btn-nav:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
         .btn-nav.activo {
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
             border-color: transparent;
         }
-        .btn-nav.activo:hover {
-            transform: translateY(-2px) scale(1.02);
-        }
+        .btn-nav.activo:hover { transform: translateY(-2px) scale(1.02); }
         .btn-nav.historico {
             background: #fef3c7;
             border-color: #f6ad55;
             color: #744210;
         }
-        .btn-nav.historico:hover {
-            background: #f6ad55;
-            color: white;
-        }
+        .btn-nav.historico:hover { background: #f6ad55; color: white; }
 
-        /* ===== SECCIONES ===== */
         #seccion-simulador { display: block; }
         #seccion-historia { display: none; }
 
-        /* ===== SELECTOR DE MODELO ===== */
         .model-selector {
             display: flex;
             justify-content: center;
@@ -111,7 +89,6 @@
         }
         .radio-label input { display: none; }
 
-        /* ===== SLIDERS ===== */
         .control-panel {
             background: #f7fafc;
             border-radius: 15px;
@@ -155,7 +132,6 @@
         }
         .kappa-display { color: #d53f8c; }
 
-        /* ===== LÍNEA DE TIEMPO ===== */
         .timeline-container {
             background: white;
             border-radius: 15px;
@@ -201,7 +177,7 @@
             background: linear-gradient(135deg, #667eea, #764ba2);
             border-radius: 50%;
             border: 4px solid white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             z-index: 10;
         }
         .legend {
@@ -227,7 +203,6 @@
         .legend-dot.mu-star { border-color: #e53e3e; background: #fed7d7; }
         .legend-dot.mu-double-star { border-color: #38a169; background: #c6f6d5; }
 
-        /* ===== RESULTADO ===== */
         .regime-display {
             background: #f7fafc;
             border-radius: 15px;
@@ -270,7 +245,6 @@
             margin-right: 10px;
         }
 
-        /* ===== VALORES INTERNOS ===== */
         .values-panel {
             background: white;
             border-radius: 15px;
@@ -303,7 +277,7 @@
             color: #2d3748;
         }
 
-        /* ===== SECCIÓN HISTORIA ===== */
+        /* ===== SECCIÓN HISTORIA (GRILLA DE TARJETAS) ===== */
         #seccion-historia {
             padding: 10px 0;
         }
@@ -320,11 +294,9 @@
             font-size: 1.1em;
         }
 
-        /* ===== SELECTOR DE TARJETAS (estilo primera versión) ===== */
-        .carrusel-eventos {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+        .grid-eventos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
             gap: 15px;
             margin-bottom: 30px;
         }
@@ -332,11 +304,10 @@
             background: white;
             border: 2px solid #e2e8f0;
             border-radius: 15px;
-            padding: 15px 20px;
+            padding: 15px 10px;
             cursor: pointer;
             transition: all 0.3s;
             text-align: center;
-            min-width: 100px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             user-select: none;
         }
@@ -351,21 +322,27 @@
             box-shadow: 0 0 0 3px rgba(102,126,234,0.3);
         }
         .tarjeta-evento-selector .bandera {
-            font-size: 2.2em;
+            font-size: 2.5em;
             display: block;
             margin-bottom: 5px;
         }
         .tarjeta-evento-selector .anio {
-            font-size: 1em;
+            font-size: 1.1em;
             font-weight: 700;
             color: #2d3748;
         }
         .tarjeta-evento-selector .pais-nombre {
-            font-size: 0.8em;
+            font-size: 0.85em;
             color: #718096;
         }
+        .tarjeta-evento-selector .codigo-pais {
+            font-size: 0.7em;
+            color: #a0aec0;
+            display: block;
+            margin-top: 2px;
+        }
 
-        /* ===== TARJETA DE DESCRIPCIÓN ===== */
+        /* Tarjeta de descripción del evento */
         .tarjeta-evento {
             background: white;
             border-radius: 15px;
@@ -464,10 +441,9 @@
         }
         .btn-transferir:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 15px rgba(102,126,234,0.3);
         }
 
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
             .container { padding: 20px; }
             h1 { font-size: 1.8em; }
@@ -489,9 +465,8 @@
             .regime-title { font-size: 1.5em; }
             .values-grid { grid-template-columns: 1fr; }
             .tarjeta-header { flex-direction: column; align-items: flex-start; gap: 8px; }
-            .carrusel-eventos { gap: 10px; }
-            .tarjeta-evento-selector { min-width: 70px; padding: 10px 15px; }
-            .tarjeta-evento-selector .bandera { font-size: 1.8em; }
+            .grid-eventos { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+            .tarjeta-evento-selector .bandera { font-size: 2em; }
         }
     </style>
 </head>
@@ -501,35 +476,20 @@
     <h1>Simulador: Acemoglu y Robinson</h1>
     <p class="subtitle">Democracia, revolución y represión en modelos de élites y masas</p>
 
-    <!-- ===== BARRA DE NAVEGACIÓN ===== -->
+    <!-- Navegación -->
     <div class="nav-bar">
-        <button class="btn-nav activo" id="btn-simulador" onclick="mostrarSeccion('simulador')">
-            ⚙️ Simulador
-        </button>
-        <button class="btn-nav historico" id="btn-historia" onclick="mostrarSeccion('historia')">
-            📜 Casos Históricos
-        </button>
+        <button class="btn-nav activo" id="btn-simulador" onclick="mostrarSeccion('simulador')">⚙️ Simulador</button>
+        <button class="btn-nav historico" id="btn-historia" onclick="mostrarSeccion('historia')">📜 Casos Históricos</button>
     </div>
 
-    <!-- ============================================================ -->
-    <!-- ===== SECCIÓN 1: SIMULADOR ===== -->
-    <!-- ============================================================ -->
+    <!-- ===== SECCIÓN SIMULADOR ===== -->
     <div id="seccion-simulador">
-
-        <!-- Selector de modelo -->
         <div class="model-selector">
-            <label class="radio-label">
-                <input type="radio" name="modelType" value="1" onchange="changeModel()"> 1. Solo Revolución
-            </label>
-            <label class="radio-label active">
-                <input type="radio" name="modelType" value="2" checked onchange="changeModel()"> 2. Con Democracia
-            </label>
-            <label class="radio-label">
-                <input type="radio" name="modelType" value="3" onchange="changeModel()"> 3. Con Represión
-            </label>
+            <label class="radio-label"><input type="radio" name="modelType" value="1" onchange="changeModel()"> 1. Solo Revolución</label>
+            <label class="radio-label active"><input type="radio" name="modelType" value="2" checked onchange="changeModel()"> 2. Con Democracia</label>
+            <label class="radio-label"><input type="radio" name="modelType" value="3" onchange="changeModel()"> 3. Con Represión</label>
         </div>
 
-        <!-- Controles -->
         <div class="control-panel">
             <div class="slider-container">
                 <label class="slider-label">Desigualdad (θ):</label>
@@ -547,15 +507,14 @@
                 <span class="value-display" id="mu-value">0.54</span>
             </div>
             <div class="slider-container hidden" id="kappa-container">
-                <label class="slider-label" style="color: #d53f8c;">Costo Represión (κ):</label>
+                <label class="slider-label" style="color:#d53f8c;">Costo Represión (κ):</label>
                 <input type="range" id="kappa" class="slider" min="0" max="1" step="0.01" value="0.09">
                 <span class="value-display kappa-display" id="kappa-value">0.09</span>
             </div>
         </div>
 
-        <!-- Línea de tiempo -->
         <div class="timeline-container">
-            <h3 style="text-align: center; margin-bottom: 5px; color: #2d3748; font-size: 1.1em;">Posición del Costo de Revolución (μ) vs Umbrales</h3>
+            <h3 style="text-align:center; margin-bottom:5px; color:#2d3748; font-size:1.1em;">Posición del Costo de Revolución (μ) vs Umbrales</h3>
             <div class="timeline">
                 <div class="timeline-line">
                     <div class="critical-point mu-double-star" id="mu-double-star-point"></div>
@@ -570,7 +529,6 @@
             </div>
         </div>
 
-        <!-- Resultado -->
         <div class="regime-display" id="regime-box">
             <div class="regime-title" id="regime-title">Calculando...</div>
             <div class="regime-description" id="regime-description"></div>
@@ -580,50 +538,40 @@
             </div>
         </div>
 
-        <!-- Valores internos -->
         <div class="values-panel">
-            <h3 style="text-align: center; margin-bottom: 15px; color: #2d3748; font-size: 1.1em;">Variables Internas (Matemática del Modelo)</h3>
+            <h3 style="text-align:center; margin-bottom:15px; color:#2d3748; font-size:1.1em;">Variables Internas (Matemática del Modelo)</h3>
             <div class="values-grid">
                 <div class="value-item">
                     <div class="value-label">Límite Promesas (μ*)</div>
-                    <div class="value-number" id="mu-star-value" style="color: #e53e3e;">0.00</div>
+                    <div class="value-number" id="mu-star-value" style="color:#e53e3e;">0.00</div>
                 </div>
                 <div class="value-item" id="val-box-mu-double">
                     <div class="value-label">Límite Democracia (μ**)</div>
-                    <div class="value-number" id="mu-double-star-value" style="color: #38a169;">0.00</div>
+                    <div class="value-number" id="mu-double-star-value" style="color:#38a169;">0.00</div>
                 </div>
                 <div class="value-item hidden" id="val-box-kappa">
                     <div class="value-label">Límite Represión (κ*)</div>
-                    <div class="value-number" id="kappa-star-value" style="color: #d53f8c;">0.00</div>
+                    <div class="value-number" id="kappa-star-value" style="color:#d53f8c;">0.00</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ============================================================ -->
-    <!-- ===== SECCIÓN 2: CASOS HISTÓRICOS ===== -->
-    <!-- ============================================================ -->
+    <!-- ===== SECCIÓN HISTORIA (GRILLA) ===== -->
     <div id="seccion-historia">
-
         <div class="historia-header">
             <h2>📜 Casos Históricos</h2>
-            <p>Selecciona un evento haciendo clic en su tarjeta. El simulador se configurará automáticamente.</p>
+            <p>Selecciona una tarjeta para ver la descripción y la comparación con el modelo.</p>
         </div>
 
-        <!-- Selector de tarjetas (estilo primera versión) -->
-        <div class="carrusel-eventos" id="carrusel-eventos">
-            <!-- Las tarjetas se generan con JavaScript -->
-        </div>
+        <div class="grid-eventos" id="grid-eventos"></div>
 
-        <!-- Tarjeta de descripción del evento -->
         <div class="tarjeta-evento" id="tarjeta-evento">
             <div class="tarjeta-header">
                 <h3 id="evento-titulo">Título del Evento</h3>
                 <span class="pais" id="evento-pais">País</span>
             </div>
-            <div class="tarjeta-descripcion" id="evento-descripcion">
-                Descripción detallada del evento histórico...
-            </div>
+            <div class="tarjeta-descripcion" id="evento-descripcion">Descripción detallada...</div>
             <div class="tarjeta-params">
                 <span><strong>θ:</strong> <span id="evento-theta">0.00</span></span>
                 <span><strong>p:</strong> <span id="evento-p">0.00</span></span>
@@ -631,41 +579,35 @@
                 <span><strong>κ:</strong> <span id="evento-kappa">0.00</span></span>
                 <span class="prediccion"><strong>🔮 Régimen predicho:</strong> <span id="evento-resultado">-</span></span>
             </div>
-            <div class="tarjeta-comparacion" id="tarjeta-comparacion" style="display: none;">
+            <div class="tarjeta-comparacion" id="tarjeta-comparacion" style="display:none;">
                 <p id="comparacion-texto"></p>
             </div>
-            <div style="text-align: center; margin-top: 10px;">
+            <div style="text-align:center; margin-top:10px;">
                 <button class="btn-transferir" onclick="transferirAlSimulador()">⚡ Transferir al Simulador</button>
             </div>
         </div>
     </div>
-
 </div>
 
 <script>
     // ================================================================
-    //  MODELO MATEMÁTICO DE ACEMOGLU & ROBINSON
+    //  MODELO MATEMÁTICO
     // ================================================================
-
     const thetaSlider = document.getElementById('theta');
     const pSlider = document.getElementById('p');
     const muSlider = document.getElementById('mu');
     const kappaSlider = document.getElementById('kappa');
-
     const muDoubleStarPoint = document.getElementById('mu-double-star-point');
     const muStarPoint = document.getElementById('mu-star-point');
     const currentMuPoint = document.getElementById('current-mu-point');
-
     const kappaContainer = document.getElementById('kappa-container');
     const legendMuDouble = document.getElementById('legend-mu-double-star');
     const valBoxMuDouble = document.getElementById('val-box-mu-double');
     const valBoxKappa = document.getElementById('val-box-kappa');
 
     const delta = 0.2;
-
     function cost(tau) { return (tau * tau) / 2; }
     function tauP(theta) { return (theta - delta) / (1 - delta); }
-
     function computeThresholds(theta, p) {
         const tau = tauP(theta);
         const c = cost(tau);
@@ -673,147 +615,101 @@
         const muDoubleStar = Math.max(0, theta - transferGain);
         const muStar = Math.max(0, theta - p * transferGain);
         const kappaStar = (p / theta) * (delta * c - tau * (delta - theta));
-        return {
-            muStar: Math.min(1, muStar),
-            muDoubleStar: Math.min(1, muDoubleStar),
-            kappaStar: Math.max(0, kappaStar)
-        };
+        return { muStar: Math.min(1, muStar), muDoubleStar: Math.min(1, muDoubleStar), kappaStar: Math.max(0, kappaStar) };
     }
-
-    function getActiveModel() {
-        return parseInt(document.querySelector('input[name="modelType"]:checked').value);
-    }
-
-    // ================================================================
-    //  NOMBRES DE REGÍMENES UNIFICADOS
-    // ================================================================
+    function getActiveModel() { return parseInt(document.querySelector('input[name="modelType"]:checked').value); }
 
     function determineRegime(modelType, theta, mu, muDoubleStar, muStar, kappa, kappaStar) {
         if (theta <= mu) {
-            return {
-                title: "Status Quo",
-                color: "#4299e1",
+            return { title: "Status Quo", color: "#4299e1",
                 desc: "La desigualdad es baja o la revolución es muy costosa. La élite no necesita hacer concesiones.",
-                cons: ["La élite mantiene el poder sin redistribuir.", "No hay amenaza revolucionaria creíble."]
-            };
+                cons: ["La élite mantiene el poder sin redistribuir.", "No hay amenaza revolucionaria creíble."] };
         }
         const represionViable = (modelType === 3) && (kappa < kappaStar);
         const promesasViable = (mu >= muStar);
         const democraciaViable = (modelType >= 2) && (mu >= muDoubleStar);
 
         if (represionViable) {
-            return {
-                title: "Represión",
-                color: "#805ad5",
+            return { title: "Represión", color: "#805ad5",
                 desc: "La élite prefiere usar la fuerza (represión) porque es más barata que hacer concesiones o democratizar.",
-                cons: ["Se mantiene la dictadura.", "Se reprime a la oposición.", "No hay redistribución significativa."]
-            };
+                cons: ["Se mantiene la dictadura.", "Se reprime a la oposición.", "No hay redistribución significativa."] };
         } else if (promesasViable) {
-            return {
-                title: "Promesas",
-                color: "#f6ad55",
+            return { title: "Promesas", color: "#f6ad55",
                 desc: "La élite promete redistribuir riqueza para evitar la revolución. Como las promesas son creíbles, la masa acepta.",
-                cons: ["La élite retiene el poder político.", "Se implementa una redistribución temporal."]
-            };
+                cons: ["La élite retiene el poder político.", "Se implementa una redistribución temporal."] };
         } else if (democraciaViable) {
-            return {
-                title: "Democratización",
-                color: "#38a169",
+            return { title: "Democratización", color: "#38a169",
                 desc: "Las promesas no son creíbles (baja probabilidad de cumplimiento). La élite transfiere el poder político a la mayoría para evitar la revolución.",
-                cons: ["Transición a democracia plena.", "Redistribución sostenida en el tiempo."]
-            };
+                cons: ["Transición a democracia plena.", "Redistribución sostenida en el tiempo."] };
         } else {
-            return {
-                title: "Revolución",
-                color: "#e53e3e",
+            return { title: "Revolución", color: "#e53e3e",
                 desc: "Ni las promesas, ni la democracia, ni la represión pueden evitar la revolución. El sistema colapsa.",
-                cons: ["La élite es expropiada.", "Destrucción de capital (μ).", "Cambio radical del régimen."]
-            };
+                cons: ["La élite es expropiada.", "Destrucción de capital (μ).", "Cambio radical del régimen."] };
         }
     }
 
     // ================================================================
-    //  BASE DE DATOS DE EVENTOS HISTÓRICOS
+    //  EVENTOS HISTÓRICOS
     // ================================================================
-
     const eventosHistoricos = {
         "1789": {
             nombre: "Revolución Francesa",
             pais: "Francia",
             bandera: "🇫🇷",
+            codigo: "FR",
             descripcion: "La Revolución Francesa (1789-1799) derrocó la monarquía absoluta y estableció la Primera República. La desigualdad extrema (θ=0.85) y la crisis económica llevaron a una revolución que destruyó gran parte del capital de la élite (μ=0.20). La represión fue intentada pero fracasó porque el ejército se unió al pueblo.",
-            theta: 0.85,
-            p: 0.10,
-            mu: 0.20,
-            kappa: 0.15,
-            realidad: "Revolución"
+            theta: 0.85, p: 0.10, mu: 0.20, kappa: 0.15, realidad: "Revolución"
         },
         "1832": {
             nombre: "Reform Act",
             pais: "Reino Unido",
             bandera: "🇬🇧",
+            codigo: "GB",
             descripcion: "La Reform Act de 1832 extendió el derecho al voto a la clase media británica. La élite enfrentó protestas masivas y amenazas de revolución. La desigualdad era alta (θ=0.70) y la represión era costosa (κ=0.12). La élite prefirió democratizar (μ=0.45) en lugar de arriesgar una revolución.",
-            theta: 0.70,
-            p: 0.25,
-            mu: 0.45,
-            kappa: 0.12,
-            realidad: "Democratización"
+            theta: 0.70, p: 0.25, mu: 0.45, kappa: 0.12, realidad: "Democratización"
         },
         "1917": {
             nombre: "Revolución Rusa",
             pais: "Rusia",
             bandera: "🇷🇺",
+            codigo: "RU",
             descripcion: "La Revolución Rusa de 1917 derrocó al zar Nicolás II y estableció el primer estado comunista. La desigualdad era extrema (θ=0.90), el costo de la revolución era bajo (μ=0.15), y la represión falló porque el ejército se amotinó (κ=0.08).",
-            theta: 0.90,
-            p: 0.05,
-            mu: 0.15,
-            kappa: 0.08,
-            realidad: "Revolución"
+            theta: 0.90, p: 0.05, mu: 0.15, kappa: 0.08, realidad: "Revolución"
         },
         "1918": {
             nombre: "Sufragio Universal (UK)",
             pais: "Reino Unido",
             bandera: "🇬🇧",
+            codigo: "GB",
             descripcion: "Tras la Primera Guerra Mundial, el Reino Unido extendió el voto a todos los hombres y a mujeres mayores de 30 años. La amenaza revolucionaria era real (θ=0.65) y la élite prefirió democratizar (μ=0.55) en lugar de reprimir (κ=0.14).",
-            theta: 0.65,
-            p: 0.30,
-            mu: 0.55,
-            kappa: 0.14,
-            realidad: "Democratización"
+            theta: 0.65, p: 0.30, mu: 0.55, kappa: 0.14, realidad: "Democratización"
         },
         "1945": {
             nombre: "Post-Segunda Guerra Mundial",
             pais: "EE.UU.",
             bandera: "🇺🇸",
+            codigo: "US",
             descripcion: "Después de la Segunda Guerra Mundial, EE.UU. experimentó un período de baja desigualdad (θ=0.55) y alta credibilidad institucional (p=0.60). La revolución era muy costosa (μ=0.75), por lo que la élite no necesitó hacer grandes concesiones.",
-            theta: 0.55,
-            p: 0.60,
-            mu: 0.75,
-            kappa: 0.20,
-            realidad: "Status Quo"
+            theta: 0.55, p: 0.60, mu: 0.75, kappa: 0.20, realidad: "Status Quo"
         },
         "1989": {
             nombre: "Caída del Muro de Berlín",
             pais: "Alemania",
             bandera: "🇩🇪",
+            codigo: "DE",
             descripcion: "En 1989, las protestas masivas en Alemania Oriental llevaron a la caída del muro y la reunificación. La desigualdad no era extrema (θ=0.60), pero la revolución era barata (μ=0.50) y la represión falló porque era muy costosa (κ=0.18).",
-            theta: 0.60,
-            p: 0.25,
-            mu: 0.50,
-            kappa: 0.18,
-            realidad: "Democratización"
+            theta: 0.60, p: 0.25, mu: 0.50, kappa: 0.18, realidad: "Democratización"
         }
     };
 
-    // ================================================================
-    //  FUNCIONES DE LA SECCIÓN HISTORIA (selector de tarjetas)
-    // ================================================================
-
-    let eventoSeleccionado = null;
     const clavesEventos = Object.keys(eventosHistoricos);
+    let eventoSeleccionado = null;
 
-    function generarTarjetas() {
-        const contenedor = document.getElementById('carrusel-eventos');
+    // ================================================================
+    //  GENERAR GRILLA
+    // ================================================================
+    function generarGrilla() {
+        const contenedor = document.getElementById('grid-eventos');
         contenedor.innerHTML = '';
         clavesEventos.forEach(clave => {
             const ev = eventosHistoricos[clave];
@@ -822,6 +718,7 @@
             div.dataset.clave = clave;
             div.innerHTML = `
                 <span class="bandera">${ev.bandera}</span>
+                <span class="codigo-pais">${ev.codigo}</span>
                 <div class="anio">${clave}</div>
                 <div class="pais-nombre">${ev.pais}</div>
             `;
@@ -836,14 +733,9 @@
         eventoSeleccionado = clave;
         // Resaltar tarjeta
         document.querySelectorAll('.tarjeta-evento-selector').forEach(el => {
-            el.classList.remove('seleccionado');
-            if (el.dataset.clave === clave) el.classList.add('seleccionado');
+            el.classList.toggle('seleccionado', el.dataset.clave === clave);
         });
         // Mostrar descripción
-        mostrarDescripcion(clave);
-    }
-
-    function mostrarDescripcion(clave) {
         const evento = eventosHistoricos[clave];
         const tarjeta = document.getElementById('tarjeta-evento');
         tarjeta.classList.add('visible');
@@ -856,7 +748,6 @@
         document.getElementById('evento-mu').textContent = evento.mu.toFixed(2);
         document.getElementById('evento-kappa').textContent = (evento.kappa || 0.10).toFixed(2);
 
-        // Calcular predicción con el modelo actual
         const modelType = getActiveModel();
         const { muStar, muDoubleStar, kappaStar } = computeThresholds(evento.theta, evento.p);
         const regime = determineRegime(
@@ -892,27 +783,21 @@
 
     function transferirAlSimulador() {
         if (!eventoSeleccionado) {
-            // Si no hay selección, usar el primero
             eventoSeleccionado = clavesEventos[0];
         }
         const evento = eventosHistoricos[eventoSeleccionado];
-        // Cambiar a la sección simulador
         mostrarSeccion('simulador');
-        // Actualizar sliders
         thetaSlider.value = evento.theta;
         pSlider.value = evento.p;
         muSlider.value = evento.mu;
         if (kappaSlider) kappaSlider.value = evento.kappa || 0.10;
-        // Actualizar visualización
         updateVisualization();
-        // Desplazar suavemente al simulador
         document.getElementById('seccion-simulador').scrollIntoView({ behavior: 'smooth' });
     }
 
     // ================================================================
-    //  FUNCIONES DE NAVEGACIÓN Y ACTUALIZACIÓN
+    //  NAVEGACIÓN Y ACTUALIZACIÓN
     // ================================================================
-
     function mostrarSeccion(seccion) {
         const btnSim = document.getElementById('btn-simulador');
         const btnHist = document.getElementById('btn-historia');
@@ -933,16 +818,12 @@
             btnSim.classList.add('historico');
             divSim.style.display = 'none';
             divHist.style.display = 'block';
-            // Si no hay evento seleccionado, seleccionar el primero
             if (!eventoSeleccionado) {
-                eventoSeleccionado = clavesEventos[0];
-                // Resaltar su tarjeta
-                document.querySelectorAll('.tarjeta-evento-selector').forEach(el => {
-                    el.classList.remove('seleccionado');
-                    if (el.dataset.clave === eventoSeleccionado) el.classList.add('seleccionado');
-                });
+                seleccionarEvento(clavesEventos[0]);
+            } else {
+                // Actualizar la selección por si cambió el modelo
+                seleccionarEvento(eventoSeleccionado);
             }
-            mostrarDescripcion(eventoSeleccionado);
         }
     }
 
@@ -971,9 +852,8 @@
             valBoxKappa.classList.remove('hidden');
         }
         updateVisualization();
-        // Si estamos en la sección de historia, actualizar también la predicción
         if (document.getElementById('seccion-historia').style.display === 'block' && eventoSeleccionado) {
-            mostrarDescripcion(eventoSeleccionado);
+            seleccionarEvento(eventoSeleccionado);
         }
     }
 
@@ -990,7 +870,6 @@
         document.getElementById('kappa-value').textContent = kappa.toFixed(2);
 
         const { muStar, muDoubleStar, kappaStar } = computeThresholds(theta, p);
-
         document.getElementById('mu-star-value').textContent = muStar.toFixed(3);
         document.getElementById('mu-double-star-value').textContent = muDoubleStar.toFixed(3);
         document.getElementById('kappa-star-value').textContent = kappaStar.toFixed(3);
@@ -1000,12 +879,10 @@
         currentMuPoint.style.left = `${mu * 100}%`;
 
         const regime = determineRegime(modelType, theta, mu, muDoubleStar, muStar, kappa, kappaStar);
-
         const titleEl = document.getElementById('regime-title');
         titleEl.textContent = regime.title;
         titleEl.style.color = regime.color;
         document.getElementById('regime-box').style.borderColor = regime.color;
-
         document.getElementById('regime-description').textContent = regime.desc;
 
         const consList = document.getElementById('consequences-list');
@@ -1020,22 +897,17 @@
     // ================================================================
     //  INICIALIZACIÓN
     // ================================================================
-
-    // Event listeners de sliders
     [thetaSlider, pSlider, muSlider, kappaSlider].forEach(slider => {
         slider.addEventListener('input', updateVisualization);
     });
 
-    // Generar tarjetas de eventos
-    generarTarjetas();
-
-    // Inicializar simulador
+    generarGrilla();
+    // Seleccionar el primer evento por defecto
+    seleccionarEvento(clavesEventos[0]);
     changeModel();
-
-    // Por defecto, mostrar el simulador
     mostrarSeccion('simulador');
 
-    console.log('✅ Simulador cargado correctamente.');
+    console.log('✅ Simulador cargado. Si no ves banderas en Windows, aparecerán los códigos de país (FR, GB, etc.) como alternativa.');
 </script>
 
 </body>
