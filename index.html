@@ -673,7 +673,7 @@
             pais: "Rusia",
             bandera: "🇷🇺",
             codigo: "RU",
-            descripcion: "La Revolución Rusa de 1917 derrocó al zar Nicolás II y estableció el primer estado comunista. La desigualdad era extrema (θ=0.90), el costo de la revolución era bajo (μ=0.15), y la represión falló porque el ejército se amotinó (κ=0.08).",
+            descripcion: "La Revolución Rusa de 1917 derrocó al zar Nicolás II y estableció el primer estado comunista. La desigualdad era extrema (θ=0.90), el costo de la revolución era bajo (μ=0.15), y la represión falló porque el ejército se amotinó (κ=0.08).<br><br><strong>Nota del autor:</strong> La revolución de 1905 condujo a la creación de una asamblea legislativa, la Duma, con una fuerte representación de socialistas en sus primeras etapas. Luego, el Zar hizo quitó gran parte de la representación revulsiva para tornarla más conservadora, incumpliendo las promesas de democratización. Además, con el transcurso de la primera guerra mundial, se puede entender que el costo de la revolución disminuyó y el coste de la represión aumentó, cambiando un resultado de \"Democracia\" en 1905 a \"Revolución inevitable\" en 1917.",
             theta: 0.90, p: 0.05, mu: 0.15, kappa: 0.08, realidad: "Revolución"
         },
         "1918": {
@@ -742,7 +742,7 @@
 
         document.getElementById('evento-titulo').textContent = `${evento.bandera} ${evento.nombre}`;
         document.getElementById('evento-pais').textContent = evento.pais;
-        document.getElementById('evento-descripcion').textContent = evento.descripcion;
+        document.getElementById('evento-descripcion').innerHTML = evento.descripcion;
         document.getElementById('evento-theta').textContent = evento.theta.toFixed(2);
         document.getElementById('evento-p').textContent = evento.p.toFixed(2);
         document.getElementById('evento-mu').textContent = evento.mu.toFixed(2);
